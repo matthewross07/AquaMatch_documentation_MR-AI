@@ -186,7 +186,11 @@ bookdown_targets_list <- list(
         tiering_record = phyco_tiering_record,
         param_drop_record = phyco_param_drop_record,
         phyco_unit_table = phyco_unit_table,
-        phyco_misc_flag_table = phyco_misc_flag_table),
+        phyco_misc_flag_table = phyco_misc_flag_table,
+        phyco_paired_ratio_table = phyco_paired_ratio_table,
+        phyco_ca_bvr_check = phyco_ca_bvr_check,
+        phyco_mdl_summary = phyco_mdl_summary,
+        phyco_final_summary = phyco_final_summary),
       output_file = "09_phyco_harmonization",
       output_dir = "chapters") %>%
       change_ext(inext = "md", outext = "Rmd"),

@@ -16,7 +16,7 @@ change_ext <- function(file, inext, outext) {
   lines <- gsub(repo_root, "", lines, fixed = TRUE)
   writeLines(lines, newfile)
 
-  newfile
+  sub(repo_root, "", normalizePath(newfile, winslash = "/"), fixed = TRUE)
 }
 
 
@@ -25,7 +25,7 @@ render_with_deps <- function(index, deps) {
   out <- render_book(
     index,
     # This is how you introduce code folding in gitbook
-    output_format = gitbook(code_folding = "hide", self_contained = TRUE)
+    output_format = gitbook(code_folding = "hide", self_contained = FALSE)
   )
 
   # Sync static parameter figures and knitted chapter figure folders into docs/

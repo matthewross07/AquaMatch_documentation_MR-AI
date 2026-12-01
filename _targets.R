@@ -24,7 +24,7 @@ config_targets <- list(
   tar_target(
     name = p0_harmonization_config,
     # The config package does not like to be used with library()
-    command = config::get(config = "local_mode"),
+    command = config::get(config = Sys.getenv("R_CONFIG_ACTIVE", unset = "local_mode")),
     cue = tar_cue("always")
   ),
   
@@ -409,6 +409,34 @@ config_targets <- list(
   tar_file_read(
     name = phyco_misc_flag_table,
     command = "in/phyco/phyco_misc_flag_table.csv",
+    cue = tar_cue("always"),
+    read = read_csv(file = !!.x)
+  ),
+
+  tar_file_read(
+    name = phyco_paired_ratio_table,
+    command = "in/phyco/phyco_paired_ratio_table.csv",
+    cue = tar_cue("always"),
+    read = read_csv(file = !!.x)
+  ),
+
+  tar_file_read(
+    name = phyco_ca_bvr_check,
+    command = "in/phyco/phyco_ca_bvr_integer_check.csv",
+    cue = tar_cue("always"),
+    read = read_csv(file = !!.x)
+  ),
+
+  tar_file_read(
+    name = phyco_mdl_summary,
+    command = "in/phyco/phyco_mdl_summary.csv",
+    cue = tar_cue("always"),
+    read = read_csv(file = !!.x)
+  ),
+
+  tar_file_read(
+    name = phyco_final_summary,
+    command = "in/phyco/phyco_final_summary.csv",
     cue = tar_cue("always"),
     read = read_csv(file = !!.x)
   )
